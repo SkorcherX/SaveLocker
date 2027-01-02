@@ -93,7 +93,7 @@ Mint a single-use enrollment file (no API key ever leaves the console), and watc
 
 ### 1 — Run the server
 
-The server ships as a Docker image built and pushed automatically on every commit to `main`.
+The server ships as a Docker image built and pushed automatically on every commit to `main`. It is published for **x86-64** (`linux/amd64`) and **64-bit ARM** (`linux/arm64` — e.g. a Raspberry Pi 3 or newer running a 64-bit OS); Docker picks the right one. 32-bit ARM is not supported.
 
 **Docker Compose (recommended):**
 
@@ -209,11 +209,11 @@ Requires [Inno Setup 6](https://jrsoftware.org/isinfo.php).
 
 ## CI / CD
 
-Every push to `main` builds the dashboard, publishes the ASP.NET server, and pushes a Docker image to `ghcr.io/skorcherx/savelocker:latest`. To deploy on unRAID: `docker compose pull && docker compose up -d`.
+Every push to `main` builds the dashboard, publishes the ASP.NET server, and pushes a Docker image (`linux/amd64` + `linux/arm64`) to `ghcr.io/skorcherx/savelocker:latest`. To deploy on unRAID: `docker compose pull && docker compose up -d`.
 
 Tagging `vX.Y.Z` builds **both** agents on a release runner and attaches them to a GitHub Release — the Windows installer (`windows-latest`) and the Linux tarball (`ubuntu-latest`).
 
-Pull requests run the full test matrix: .NET / web / agent-UI builds, the Docker image build, the Linux agent suite (integration + enrollment + health + hardening), and a **cross-OS round-trip** that hands the server's own SQLite DB and archive store between a Windows and an Ubuntu runner to prove a save survives a Windows ↔ Linux round-trip byte-for-byte.
+Pull requests run the full test matrix: .NET / web / agent-UI builds, the Docker image build and startup check on x86-64 and ARM, the Linux agent suite (integration + enrollment + health + hardening), and a **cross-OS round-trip** that hands the server's own SQLite DB and archive store between a Windows and an Ubuntu runner to prove a save survives a Windows ↔ Linux round-trip byte-for-byte.
 
 ---
 

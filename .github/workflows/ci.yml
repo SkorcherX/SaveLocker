@@ -214,11 +214,27 @@ jobs:
   # a broken Dockerfile is invisible until AFTER a merge, as a failed publish. This builds and
   # throws the image away — it publishes nothing.
   docker-build:
-    runs-on: ubuntu-latest
+    # One native runner per published architecture. Building is not enough: a missing native library
+    # (SQLite) only shows when the server starts and migrates its database.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
       - name: Build the server image
         run: docker build -f src/Server/Dockerfile -t savelocker:ci .
+      - name: Start it and check /health
+        run: |
+          docker run -d --name savelocker-ci -p 5080:8080 savelocker:ci
+          for _ in $(seq 1 60); do
+            if curl -sf http://localhost:5080/health; then exit 0; fi
+            sleep 1
+          done
+          echo "Server did not become healthy on $(uname -m)"
+          docker logs savelocker-ci
+          exit 1
 
   # The agent integration suite, driven against the LINUX agent. Same script that runs on
   # Windows (PowerShell Core runs on both) — so the shared Agent.Core sync brain is held to
