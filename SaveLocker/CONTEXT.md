@@ -25,11 +25,12 @@ Not on the Decky store and cannot honestly be submitted — see `logs/2026-08-15
 Since Phase 5 (below) the **agent keeps it updated**, so the custom-store setting is no longer the
 only route to an update.
 
-**Server image for arm64 (2027-01-01, branch `feature/server-arm64`, issue #62).** `docker-publish.yml`
+**Server image for arm64 (2027-01-01, merged to `main` in PR #64, issue #62).** `docker-publish.yml`
 publishes `linux/amd64` + `linux/arm64` under the same tags; the Dockerfile's build stages are pinned to
 `$BUILDPLATFORM` so the SDK never runs under QEMU; CI starts the image on a native runner of each
-architecture. Server only — agents stay x64, 32-bit ARM is out. **Next:** watch CI on the PR, merge, confirm
-`:latest` lists arm64, then ask the reporter to try it on their board.
+architecture. Server only — agents stay x64, 32-bit ARM is out. Verified: the image
+starts and answers `/health` on CI's ARM runner, and `:latest` lists both architectures. **Not done:** a run
+on a real ARM board — the reporter has been asked on #62 (closed by the merge; replies still land there).
 
 **v1.0.0 prepared (2026-10-22, not yet tagged).** Notes in `web/src/releases/1.0.0.md` (no fork mention, by
 the maintainer's call). New KBs: `emulator-saves`, `multiple-save-folders`, `save-folder-emptied`; help and
