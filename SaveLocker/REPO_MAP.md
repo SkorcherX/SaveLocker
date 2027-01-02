@@ -276,6 +276,7 @@ SaveLocker/
 │   │                                   #   package, the agent suites and the cross-OS chain.
 │   │                                   #   paths-ignore skips vault-only commits — see Gotchas
 │   ├── docker-publish.yml               # main push + v* tag → ghcr.io/skorcherx/savelocker:latest
+│   │                                   #   (amd64 + arm64)
 │   └── release.yml                      # v* tag → TWO jobs: build-installer (windows) and
 │                                       #   build-linux (tarball + checksums + attestation)
 │

@@ -59,7 +59,8 @@ Agent UI served at http://localhost:5178.
 
 ## Deploy on unRAID (Docker / CI)
 
-`git push` → GitHub Actions builds and pushes `ghcr.io/skorcherx/savelocker:latest`. To deploy on unRAID:
+`git push` → GitHub Actions builds and pushes `ghcr.io/skorcherx/savelocker:latest`
+(`linux/amd64` + `linux/arm64`, one tag). To deploy on unRAID:
 
 ```sh
 docker compose pull && docker compose up -d
