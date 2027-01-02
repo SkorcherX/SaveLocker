@@ -70,12 +70,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # QEMU runs the arm64 runtime stage's apt-get; the build stages stay native (see the Dockerfile).
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      # The default docker driver cannot build for more than one platform.
+      - uses: docker/setup-buildx-action@v3
+
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
           context: .
           file: src/Server/Dockerfile
           push: true
+          platforms: linux/amd64,linux/arm64
           # Versioned alongside :latest so a rollback has something to name.
           tags: |
             ghcr.io/skorcherx/savelocker:latest

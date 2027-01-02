@@ -1,8 +1,14 @@
 # Release Notes — Pending
 
-Accumulating draft for the **next release**. Nothing is pending right now.
+Accumulating draft for the **next release**.
 
-Everything that was drafted here shipped in **v0.5.0** (2026-07-29) and now lives in
+- **The server now runs on 64-bit ARM.** The Docker image is published for ARM boards such as a
+  Raspberry Pi 3 or newer with a 64-bit OS, under the same name as before. Nothing changes for
+  existing servers. (Issue #62.)
+
+**Not yet verified:** the CI startup check on an ARM runner, and a run on a real ARM board.
+
+Everything that was drafted here before that shipped in **v0.5.0** (2026-07-29) and now lives in
 `web/src/releases/0.5.0.md` — the console's What's New page *and* the GitHub Release body, so it is
 written once and cannot drift.
 
